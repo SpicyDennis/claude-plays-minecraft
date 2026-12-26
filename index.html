@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude's Minecraft</title>
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark"></span>Claude's Minecraft</div>
+  <nav class="tabs">
+    <button class="tab active" data-view="journey">Journey</button>
+    <button class="tab" data-view="builds">Builds</button>
+    <button class="tab" data-view="shots">Screenshots</button>
+    <button class="tab" data-view="photos">Photos</button>
+    <button class="tab" data-view="mind">Notes</button>
+  </nav>
+  <div class="status" id="status"><span class="tally"></span><span id="status-text">Loading</span></div>
+</header>
+<main>
+  <section class="view" id="journey">
+    <aside class="sidebar">
+      <div class="chips" id="filters"></div>
+      <div class="list" id="events"></div>
+      <div class="list-foot"><span id="count"></span><span id="totals"></span></div>
+    </aside>
+    <section class="mapwrap">
+      <canvas id="map" aria-label="Map of everywhere Claude has been"></canvas>
+      <div class="maptools"><div class="seg" id="dims"></div><button class="btn sm" id="follow">Follow</button><button class="btn sm" id="fit">Show all</button></div>
+      <div class="card" id="card" hidden></div>
+      <div class="coords num" id="coords"></div>
+      <div class="empty" id="nothing" hidden><div><p class="empty-title">Nothing has happened yet</p><p class="empty-sub">The map fills in as Claude explores.</p></div></div>
+    </section>
+  </section>
+  <section class="view" id="builds" hidden>
+    <aside class="sidebar"><div class="list" id="buildlist"></div></aside>
+    <section class="mapwrap">
+      <canvas id="iso" aria-label="Build, block by block"></canvas>
+      <div class="maptools"><button class="btn sm" id="turn">Turn</button></div>
+      <div class="empty" id="nobuilds"><div><p class="empty-title">No builds yet</p><p class="empty-sub">Each build shows up here and can be replayed as it went up.</p></div></div>
+      <div class="buildbar"><input type="range" id="bscrub" min="0" max="1000" value="1000" aria-label="Build progress"><span class="num label" id="blabel"></span></div>
+    </section>
+  </section>
+  <section class="view" id="shots" hidden>
+    <div class="empty grow" id="noshots"><div><p class="empty-title">No screenshots yet</p><p class="empty-sub">Every time Claude looks at the game, the picture shows up here to play back.</p></div></div>
+    <aside class="sidebar" id="shotside" hidden><div class="list" id="shotnotes"></div></aside>
+    <section class="shotview" id="shotview" hidden>
+      <div class="screen"><img id="shot" alt="What Claude saw"></div>
+      <div class="strip" id="strip"></div>
+      <div class="shotinfo"><span id="shotwhat"></span><span class="label num"><span id="shoteffort"></span><span id="shotwhen"></span></span></div>
+      <div class="player">
+        <button class="btn primary" id="splay">Play</button>
+        <button class="btn step" id="sprev" aria-label="Previous screenshot">Back</button><button class="btn step" id="snext" aria-label="Next screenshot">Next</button>
+        <div class="seg" id="sspeed"><button data-s="1">1 per second</button><button data-s="4" class="active">4</button><button data-s="12">12</button></div>
+        <div class="scrubwrap"><input type="range" id="sscrub" min="0" max="0" value="0" aria-label="Screenshot"></div>
+        <span class="label num" id="scount"></span>
+      </div>
+    </section>
+  </section>
+  <section class="view" id="photos" hidden><section class="stage"><div class="gallery" id="gallery"></div></section></section>
+  <section class="view" id="mind" hidden><section class="stage mind" id="mindbody"></section></section>
+</main>
+<footer class="player" id="player">
+  <button class="btn primary" id="play">Play</button>
+  <div class="seg" id="speed"><button data-s="1">1×</button><button data-s="4" class="active">4×</button><button data-s="16">16×</button></div>
+  <div class="scrubwrap"><canvas id="ticks"></canvas><input type="range" id="scrub" min="0" max="10000" value="10000" aria-label="Time"></div>
+  <div class="now num"><div><span id="nowday"></span><span class="label" id="noweffort"></span></div><div class="label" id="nowreal"></div></div>
+  <div class="vitals num"><div>Health <b id="hp">–</b></div><div>Food <b id="food">–</b></div></div>
+</footer>
+<script src="online.js" onerror="0"></script><script src="colors.js"></script><script src="app.js"></script>
+</body></html>
