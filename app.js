@@ -107,7 +107,7 @@ function card (e) {
   const close = el('button', 'link', 'Close'); close.onclick = () => { sel = null; card(null); sync() }
   const top = el('div', 'meta'); top.append(el('span', '', (TYPES[e.type] || e.type) + (e.day ? ', day ' + e.day : '') + (who(e.model, e.effort) && ', ' + who(e.model, e.effort))), el('span', '', clock(e.t)))
   c.replaceChildren(top, el('p', '', e.text))
-  if (e.photo) { const i = el('img'); i.src = 'photos/' + encodeURIComponent(e.photo); i.alt = e.text; i.onclick = () => window.open(i.src); c.append(i) }
+  if (e.photo) { const i = el('img'); photo(i, e.photo); i.alt = e.text; i.onclick = () => window.open(i.src); c.append(i) }
   const foot = el('div', 'meta'); foot.style.marginTop = '10px'; foot.append(el('span', 'num', where(e)))
   if (e.build && builds.some(b => b.name === e.build)) { const g = el('button', 'link', 'Watch it go up'); g.onclick = () => { cur = builds.find(b => b.name === e.build); view('builds'); buildList(); drawIso() }; foot.append(g) }
   foot.append(close); c.append(foot)
@@ -315,10 +315,15 @@ $("sspeed").onclick = e => { const b = e.target.closest("button"); if (!b) retur
 document.addEventListener("keydown", e => { if ($("shots").hidden || e.target.tagName === "INPUT") return; if (e.key === "ArrowLeft") goShot(si - 1); if (e.key === "ArrowRight") goShot(si + 1) })
 
 // ---- photos and mind
+function photo (img, name) {   // the event can be here a minute before its picture: try again until it is
+  const src = 'photos/' + encodeURIComponent(name); let n = 0
+  img.onerror = () => { if (++n < 30) setTimeout(() => { img.src = src + '?' + Date.now() }, 20000) }
+  img.src = src
+}
 function gallery () {
   const p = D.events.filter(e => e.photo).reverse()
   $('gallery').replaceChildren(...(p.length
-    ? p.map(e => { const f = el('figure'), i = el('img'), c = el('figcaption', '', e.text); i.loading = 'lazy'; i.src = 'photos/' + encodeURIComponent(e.photo); i.alt = e.text; c.append(el('div', 'hint', `Day ${e.day ?? '?'}, ${clock(e.t)}`)); f.append(i, c); f.onclick = () => pick(e); return f })
+    ? p.map(e => { const f = el('figure'), i = el('img'), c = el('figcaption', '', e.text); i.loading = 'lazy'; photo(i, e.photo); i.alt = e.text; c.append(el('div', 'hint', `Day ${e.day ?? '?'}, ${clock(e.t)}`)); f.append(i, c); f.onclick = () => pick(e); return f })
     : [el('p', 'hint', 'No photos yet.')]))
 }
 function mind () {
