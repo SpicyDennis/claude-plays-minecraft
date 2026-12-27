@@ -174,9 +174,9 @@ function draw () {
   $('hp').textContent = me ? me[5] : '–'; $('food').textContent = me ? me[6] : '–'
 }
 function dims () {
-  const L = { overworld: 'Overworld', the_nether: 'Nether', the_end: 'End' }, have = Object.keys(L).filter(d => maps[d])
-  $('dims').hidden = have.length < 2
-  $('dims').replaceChildren(...have.map(d => { const b = el('button', d === dim ? 'active' : '', L[d]); b.onclick = () => { dim = d; follow = false; frame(true); sync() }; return b }))
+  const L = { overworld: 'Overworld', the_nether: 'Nether', the_end: 'End' }, have = Object.keys(L)
+  $('dims').replaceChildren(...have.map(d => { const b = el('button', d === dim ? 'active' : '', L[d]); if (!maps[d]) { b.disabled = true; b.title = 'Claude has not been there yet' }
+    b.onclick = () => { dim = d; follow = false; frame(true); sync() }; return b }))
 }
 function drag (c, move, wheel) {
   let p = null
@@ -193,8 +193,11 @@ $('follow').onclick = () => { follow = !follow; sync() }
 // ---- player
 const who = (model, effort) => [model, effort && effort + ' effort'].filter(Boolean).join(', ')   // who was playing
 const effortAt = t => { const e = D.events.findLast(e => e.t <= t && (e.model || e.effort)); return e ? ' ' + who(e.model, e.effort) : '' }
+let wasIn
 function sync () {
   if (!D) return
+  const me = D.track[posAt(T)]   // through a portal: the map goes along, unless a picked event decides
+  if (me && me[4] !== wasIn) { if (wasIn && sel?.t !== T && me[4] !== dim) { dim = me[4]; frame(true) } wasIn = me[4] }
   $('scrub').value = toPlay(T) / span() * 10000
   const e = D.events.findLast(e => e.t <= T && e.day)
   $('nowday').textContent = e ? 'Day ' + e.day : ''; $('noweffort').textContent = effortAt(T); $('nowreal').textContent = T ? clock(T) : ''

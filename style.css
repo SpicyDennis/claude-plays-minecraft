@@ -58,3 +58,4 @@
 .shotinfo > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .shotinfo .label, #scount { white-space: nowrap; }
 .seg button { white-space: nowrap; }
+.seg button:disabled { opacity: .45; cursor: default; }
